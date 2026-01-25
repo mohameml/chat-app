@@ -1,0 +1,3 @@
+class SmsProvider:
+    async def send_phone_verification(self, to: str, code: str) -> None:
+        ...

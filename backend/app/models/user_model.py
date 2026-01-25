@@ -1,5 +1,5 @@
 import phonenumbers
-from datetime import datetime
+from datetime import datetime, timezone
 from enum import Enum
 from typing import List, Optional
 from beanie import Document
@@ -75,12 +75,13 @@ class User(Document):
     phone_verified: bool = False
 
     # some datetime fields 
-    created_at: datetime = Field(default_factory=datetime.utcnow)
-    updated_at: datetime = Field(default_factory=datetime.utcnow)
+    created_at: datetime = Field(default_factory=lambda : datetime.now(timezone.utc))
+    updated_at: datetime = Field(default_factory=lambda : datetime.now(timezone.utc))
     last_seen_at: Optional[datetime] = None
 
     class Settings:
         name = "users"
+        use_revision = False 
         indexes = [
             IndexModel(
                 [("username" , 1)],

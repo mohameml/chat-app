@@ -17,14 +17,23 @@ from app.models.user_model import Lien
 class UserCreate(BaseModel):
     username : str 
     email : EmailStr 
+    
     password :str = Field(min_length=8 , max_length=128)
+    @field_validator("password")
+    @classmethod
+    def validate_password_bcrypt_limit(cls, v: str) -> str:
+        # bcrypt limite à 72 bytes
+        if len(v.encode("utf-8")) > 72:
+            raise ValueError("Password too long (bcrypt limit is 72 bytes)")
+        return v
+    
+    
     phone_number : Optional[str] = None 
     photo_url :Optional[HttpUrl] = None 
     social_links : List[Lien] = Field(default_factory=list)
 
 
 # Schema for UserUpdate 
-
 class UserUpdate(BaseModel):
     username: Optional[str] = None
     email: Optional[EmailStr] = None

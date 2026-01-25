@@ -1,0 +1,15 @@
+
+## Points à Amloirer : 
+
+- gérer les exceptions d'une maniére clean : 
+    - dans Repo : on léve pas des HTTPException 
+    - on crée des nouveau exception : UserAlredyExits ...etc 
+    - on catch ceci dans le route 
+
+
+
+## Points à ajouter :
+
+- Send email to verification 
+- Send sms to verifiction 
+- create JWT  

@@ -8,6 +8,7 @@ from fastapi import FastAPI
 from app.core.config import settings
 from app.db.db import init_db
 
+from app.api.routes.user_router import router as user_router 
 app = FastAPI()
 
 
@@ -22,3 +23,5 @@ async def ping():
     return {
         "message" : "pong"
     }
+
+app.include_router(user_router)
